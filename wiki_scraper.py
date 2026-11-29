@@ -281,6 +281,7 @@ def get_birth_day(soup: BeautifulSoup, performer_url: str) -> str:
 
     return ''
 
+# todo wiki blocking the request needs to fix it
 def get_died_date(performer_url: str) -> str:
     headers = {
         'User-Agent': ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
@@ -288,6 +289,7 @@ def get_died_date(performer_url: str) -> str:
     }
     response = requests.get(f"{performer_url}?action=edit&veswitched=1", headers=headers)
     soup = BeautifulSoup(response.text, 'html.parser')
+
     textarea = soup.find('textarea', attrs={'id': 'wpTextbox1'})
 
     if not textarea:
