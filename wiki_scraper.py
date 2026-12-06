@@ -678,6 +678,7 @@ def main():
     # occups = get_occupations("https://en.wikipedia.org/wiki/John_Cale")
     # print(occups)
     # TODO still no died_date (headers problem)
+    # todo try sessions?
     #  https://en.wikipedia.org/wiki/Ian_Stewart_(musician)
     died_date = get_died_date("https://en.wikipedia.org/wiki/Ian_Stewart_(musician)")
     print(died_date)
