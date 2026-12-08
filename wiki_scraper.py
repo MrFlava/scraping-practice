@@ -281,15 +281,21 @@ def get_birth_day(soup: BeautifulSoup, performer_url: str) -> str:
 
     return ''
 
-# todo wiki blocking the request needs to fix it
 def get_died_date(performer_url: str) -> str:
+    session = requests.Session()
     headers = {
         'User-Agent': ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
-                       "(KHTML, like Gecko) Chrome/123.0.0.0 Safari/537.36")
+                       "(KHTML, like Gecko) Chrome/123.0.0.0 Safari/537.36"),
+        'Referer': 'https://www.google.com/',
+        'Accept-Language': 'en-US,en;q=0.9'
     }
-    response = requests.get(f"{performer_url}?action=edit&veswitched=1", headers=headers)
-    soup = BeautifulSoup(response.text, 'html.parser')
+    response = session.get(f"{performer_url}?action=edit&veswitched=1", headers=headers)
 
+    if response.status_code != 200:
+        print(f"Failed to fetch page: {response.status_code}")
+        return ''
+
+    soup = BeautifulSoup(response.text, 'html.parser')
     textarea = soup.find('textarea', attrs={'id': 'wpTextbox1'})
 
     if not textarea:
@@ -329,13 +335,6 @@ def get_died_date(performer_url: str) -> str:
         }
         month = month_map.get(month, "00")
         return f"{year}-{month}-{day.zfill(2)}"
-
-    # Fallback: Check for death_date in plain text
-    death_date_plain_match = re.search(
-        r'death_date\s*=\s*(\d{4}-\d{1,2}-\d{1,2})', text
-    )
-    if death_date_plain_match:
-        return death_date_plain_match.group(1)
 
     return ''
 
@@ -677,9 +676,7 @@ def main():
     # print(genres)
     # occups = get_occupations("https://en.wikipedia.org/wiki/John_Cale")
     # print(occups)
-    # TODO still no died_date (headers problem)
-    # todo try sessions?
-    #  https://en.wikipedia.org/wiki/Ian_Stewart_(musician)
+
     died_date = get_died_date("https://en.wikipedia.org/wiki/Ian_Stewart_(musician)")
     print(died_date)
 
