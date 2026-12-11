@@ -651,11 +651,11 @@ def main():
     band_members_collection = get_performers_collection(DB_HALL_OF_FAME_BANDS_COLLECTION)
     band_members_list =  get_performers_from_db(band_members_collection, None)
 
-    custom_user_agent = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko)"
-                         " Chrome/123.0.0.0 Safari/537.36")
-    headers = {
-        'User-Agent': custom_user_agent
-    }
+    # custom_user_agent = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko)"
+    #                      " Chrome/123.0.0.0 Safari/537.36")
+    # headers = {
+    #     'User-Agent': custom_user_agent
+    # }
     # source_edit_soup = BeautifulSoup(requests.get('https://en.wikipedia.org/wiki/Jim_Morrison' + '?action=edit&veswitched=1', headers=headers).text)
     # textarea_edit_soup = source_edit_soup.find(
     #     'textarea',
@@ -677,8 +677,8 @@ def main():
     # occups = get_occupations("https://en.wikipedia.org/wiki/John_Cale")
     # print(occups)
 
-    died_date = get_died_date("https://en.wikipedia.org/wiki/Ian_Stewart_(musician)")
-    print(died_date)
+    # died_date = get_died_date("https://en.wikipedia.org/wiki/Ian_Stewart_(musician)")
+    # print(died_date)
 
     # died_place = get_death_place("https://en.wikipedia.org/wiki/Walter_Powers_(musician)")
     # print(died_place)
@@ -687,7 +687,7 @@ def main():
     # nickame = get_nickname(source_edit_soup, 'https://en.wikipedia.org/wiki/Johnny_Moore_(singer)')
     # print(nickame)
 
-    # mine_bands_wiki_data(band_members_list)
+    mine_bands_wiki_data(band_members_list)
 
 
 
