@@ -691,7 +691,7 @@ def main():
 
 
 
-
+# todo fix exceptions
 
 if __name__ == '__main__':
     main()
