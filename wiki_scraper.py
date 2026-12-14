@@ -444,16 +444,16 @@ def get_genres(performer_url: str) -> List[str]:
 
 
 def get_death_place(performer_url: str) -> str:
+    session = requests.Session()
     headers = {
-        'User-Agent': "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko)"
-                         " Chrome/123.0.0.0 Safari/537.36"
+        'User-Agent': ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
+                       "(KHTML, like Gecko) Chrome/123.0.0.0 Safari/537.36"),
+        'Referer': 'https://www.google.com/',
+        'Accept-Language': 'en-US,en;q=0.9'
     }
-    source_edit_soup = BeautifulSoup(
-        requests.get(
-            performer_url + '?action=edit&veswitched=1',
-            headers=headers
-        ).text
-    )
+    response = session.get(f"{performer_url}?action=edit&veswitched=1", headers=headers)
+    source_edit_soup = BeautifulSoup(response.text)
+
     textarea_edit_soup = source_edit_soup.find(
         'textarea',
         attrs={'id': 'wpTextbox1'}
@@ -691,7 +691,7 @@ def main():
 
 
 
-# todo fix exceptions
+# todo investigate why we got blank fields (possibly sessions issue)
 
 if __name__ == '__main__':
     main()
