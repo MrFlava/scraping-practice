@@ -692,6 +692,6 @@ def main():
 
 
 # todo investigate why we got blank fields (possibly sessions issue)
-
+# note: some persons are okay
 if __name__ == '__main__':
     main()
