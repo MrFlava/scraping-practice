@@ -209,8 +209,14 @@ def get_birthplace(soup: BeautifulSoup, performer_url: Optional[str]) -> str:
         return birthplace.text.strip()
 
     # Fetch edit page and parse birthplace
-    headers = {'User-Agent': "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/123.0.0.0 Safari/537.36"}
-    response = requests.get(f"{performer_url}?action=edit&veswitched=1", headers=headers)
+    session = requests.Session()
+    headers = {
+        'User-Agent': ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
+                       "(KHTML, like Gecko) Chrome/123.0.0.0 Safari/537.36"),
+        'Referer': 'https://www.google.com/',
+        'Accept-Language': 'en-US,en;q=0.9'
+    }
+    response = session.get(f"{performer_url}?action=edit&veswitched=1", headers=headers)
     edit_soup = BeautifulSoup(response.text, 'html.parser')
     textarea = edit_soup.find('textarea', attrs={'id': 'wpTextbox1'})
 
@@ -253,10 +259,14 @@ def get_birth_day(soup: BeautifulSoup, performer_url: str) -> str:
         return birth_day.text
 
     # If not found, fetch the edit page and parse the birth date
-    custom_user_agent = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko)"
-                         " Chrome/123.0.0.0 Safari/537.36")
-    headers = {'User-Agent': custom_user_agent}
-    response = requests.get(f"{performer_url}?action=edit&veswitched=1", headers=headers)
+    session = requests.Session()
+    headers = {
+        'User-Agent': ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
+                       "(KHTML, like Gecko) Chrome/123.0.0.0 Safari/537.36"),
+        'Referer': 'https://www.google.com/',
+        'Accept-Language': 'en-US,en;q=0.9'
+    }
+    response = session.get(f"{performer_url}?action=edit&veswitched=1", headers=headers)
     edit_soup = BeautifulSoup(response.text, 'html.parser')
     textarea = edit_soup.find('textarea', attrs={'id': 'wpTextbox1'})
 
@@ -365,8 +375,14 @@ def parse_flatlist_occups(wikitext: str) -> list:
     return []
 
 def get_occupations(performer_url: str) -> List[str]:
-    headers = {'User-Agent': "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/123.0.0.0 Safari/537.36"}
-    response = requests.get(f"{performer_url}?action=edit&veswitched=1", headers=headers)
+    session = requests.Session()
+    headers = {
+        'User-Agent': ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
+                       "(KHTML, like Gecko) Chrome/123.0.0.0 Safari/537.36"),
+        'Referer': 'https://www.google.com/',
+        'Accept-Language': 'en-US,en;q=0.9'
+    }
+    response = session.get(f"{performer_url}?action=edit&veswitched=1", headers=headers)
     edit_soup = BeautifulSoup(response.text, 'html.parser')
     textarea = edit_soup.find('textarea', attrs={'id': 'wpTextbox1'})
 
@@ -388,11 +404,14 @@ def get_occupations(performer_url: str) -> List[str]:
     return []
 
 def get_genres(performer_url: str) -> List[str]:
+    session = requests.Session()
     headers = {
-        'User-Agent': "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36"
-                      " (KHTML, like Gecko) Chrome/123.0.0.0 Safari/537.36"
+        'User-Agent': ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
+                       "(KHTML, like Gecko) Chrome/123.0.0.0 Safari/537.36"),
+        'Referer': 'https://www.google.com/',
+        'Accept-Language': 'en-US,en;q=0.9'
     }
-    response = requests.get(f"{performer_url}?action=edit&veswitched=1", headers=headers)
+    response = session.get(f"{performer_url}?action=edit&veswitched=1", headers=headers)
     edit_soup = BeautifulSoup(response.text, 'html.parser')
     textarea = edit_soup.find('textarea', attrs={'id': 'wpTextbox1'})
 
@@ -405,7 +424,6 @@ def get_genres(performer_url: str) -> List[str]:
     hlist_match = re.search(r'\|\s*genre\s*=\s*\{\{hlist\s*\|(.+?)\}\}', text, re.DOTALL | re.IGNORECASE)
     if hlist_match:
         raw_genres = hlist_match.group(1)
-        print(raw_genres)
 
         # temp solutions
         if raw_genres == "[[Psychedelic rock]]<ref>{{cite book |first=Micah L. |last=Issitt |title=Hippies: A Guide to an American Subculture |year=2009 |publisher=[[Greenwood Publishing Group]] |page=13 |isbn=978-0-313-36572-0":
@@ -522,11 +540,14 @@ def get_years_active_flatlist(wikitext: str):
     return ",".join(years_active)
 
 def get_years_activity(performer_url: str) -> str:
+    session = requests.Session()
     headers = {
         'User-Agent': ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
-                       "(KHTML, like Gecko) Chrome/123.0.0.0 Safari/537.36")
+                       "(KHTML, like Gecko) Chrome/123.0.0.0 Safari/537.36"),
+        'Referer': 'https://www.google.com/',
+        'Accept-Language': 'en-US,en;q=0.9'
     }
-    response = requests.get(f"{performer_url}?action=edit&veswitched=1", headers=headers)
+    response = session.get(f"{performer_url}?action=edit&veswitched=1", headers=headers)
     soup = BeautifulSoup(response.text, 'html.parser')
     textarea = soup.find('textarea', attrs={'id': 'wpTextbox1'})
 
@@ -591,12 +612,13 @@ def mine_performers_wiki_data(performers: list) -> str:
     return "All performers are updated"
 
 def mine_bands_wiki_data(bands: list) -> str:
-    custom_user_agent = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko)"
-                         " Chrome/123.0.0.0 Safari/537.36")
+    session = requests.Session()
     headers = {
-        'User-Agent': custom_user_agent
+        'User-Agent': ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
+                       "(KHTML, like Gecko) Chrome/123.0.0.0 Safari/537.36"),
+        'Referer': 'https://www.google.com/',
+        'Accept-Language': 'en-US,en;q=0.9'
     }
-
     for band in bands:
         members  = band.get('members')
         print(members)
@@ -605,7 +627,7 @@ def mine_bands_wiki_data(bands: list) -> str:
             print(member)
             url = member.get('url')
             print(url)
-            soup = BeautifulSoup(requests.get(url, headers=headers).text)
+            soup = BeautifulSoup(session.get(f"{url}", headers=headers).text)
             table_soup = get_table_soup(soup)
             died_date = get_died_date(url)
             died_place = get_death_place(url)
@@ -680,9 +702,9 @@ def main():
     # died_date = get_died_date("https://en.wikipedia.org/wiki/Ian_Stewart_(musician)")
     # print(died_date)
 
-    # died_place = get_death_place("https://en.wikipedia.org/wiki/Walter_Powers_(musician)")
+    # died_place = get_death_place("https://en.wikipedia.org/wiki/Don_Everly")
     # print(died_place)
-    # years_active = get_years_activity("https://en.wikipedia.org/wiki/Michelle_Phillips")
+    # years_active = get_years_activity("https://en.wikipedia.org/wiki/Don_Everly")
     # print(years_active)
     # nickame = get_nickname(source_edit_soup, 'https://en.wikipedia.org/wiki/Johnny_Moore_(singer)')
     # print(nickame)
