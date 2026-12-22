@@ -662,7 +662,8 @@ def hall_of_fame_links_miner():
     insert_performers_into_db(performers, DB_HALL_OF_FAME_PERFORMERS_COLLECTION)
     insert_performers_into_db(band_performers, DB_HALL_OF_FAME_BANDS_COLLECTION)
     print('done')
-
+# todo some other fields too, need to check logs first
+# todo fix genres for some persons
 def main():
     # hall_of_fame_links_miner()
     # performers_collection =  get_performers_collection(DB_HALL_OF_FAME_PERFORMERS_COLLECTION)
@@ -711,9 +712,6 @@ def main():
 
     mine_bands_wiki_data(band_members_list)
 
-
-
-# todo investigate why we got blank fields (possibly sessions issue)
 # note: some persons are okay
 if __name__ == '__main__':
     main()
