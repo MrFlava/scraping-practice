@@ -662,6 +662,20 @@ def hall_of_fame_links_miner():
     insert_performers_into_db(performers, DB_HALL_OF_FAME_PERFORMERS_COLLECTION)
     insert_performers_into_db(band_performers, DB_HALL_OF_FAME_BANDS_COLLECTION)
     print('done')
+# todo https://en.wikipedia.org/wiki/Young_Jessie no died date and fix genres
+# todo https://en.wikipedia.org/wiki/Cornell_Gunter bad occups
+# todo https://https://en.wikipedia.org/wiki/Ronnie_Bright bad died place
+# todo https://en.wikipedia.org/wiki/John_Lennon died place and occupations
+# todo https://en.wikipedia.org/wiki/Paul_McCartney fix genres parse
+# todo https://en.wikipedia.org/wiki/Jimmy_Lewis_(musician) fix died_place parse
+# todo https://en.wikipedia.org/wiki/Mary_Wilson_(singer) genres parse
+# todo https://en.wikipedia.org/wiki/Mick_Jagger fix genres parse
+# todo https://en.wikipedia.org/wiki/Ronnie_Wood fix genres parse
+# todo https://en.wikipedia.org/wiki/Ian_Stewart_(musician) fix genres parse
+# todo https://en.wikipedia.org/wiki/Charlie_Watts fix genres parse
+# todo https://en.wikipedia.org/wiki/Mick_Taylor fix genres parse
+# todo https://en.wikipedia.org/wiki/Otis_Williams fix genres parse
+# todo https://en.wikipedia.org/wiki/Melvin_Franklin fix genres parse
 
 def main():
     # hall_of_fame_links_miner()
@@ -711,9 +725,6 @@ def main():
 
     mine_bands_wiki_data(band_members_list)
 
-
-
-# todo investigate why we got blank fields (possibly sessions issue)
 # note: some persons are okay
 if __name__ == '__main__':
     main()
