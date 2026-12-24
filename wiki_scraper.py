@@ -663,19 +663,73 @@ def hall_of_fame_links_miner():
     insert_performers_into_db(band_performers, DB_HALL_OF_FAME_BANDS_COLLECTION)
     print('done')
 # todo https://en.wikipedia.org/wiki/Young_Jessie no died date and fix genres
-# todo https://en.wikipedia.org/wiki/Cornell_Gunter bad occups
+# todo https://en.wikipedia.org/wiki/Cornell_Gunter bad occupations
 # todo https://https://en.wikipedia.org/wiki/Ronnie_Bright bad died place
 # todo https://en.wikipedia.org/wiki/John_Lennon died place and occupations
-# todo https://en.wikipedia.org/wiki/Paul_McCartney fix genres parse
 # todo https://en.wikipedia.org/wiki/Jimmy_Lewis_(musician) fix died_place parse
-# todo https://en.wikipedia.org/wiki/Mary_Wilson_(singer) genres parse
-# todo https://en.wikipedia.org/wiki/Mick_Jagger fix genres parse
-# todo https://en.wikipedia.org/wiki/Ronnie_Wood fix genres parse
-# todo https://en.wikipedia.org/wiki/Ian_Stewart_(musician) fix genres parse
-# todo https://en.wikipedia.org/wiki/Charlie_Watts fix genres parse
-# todo https://en.wikipedia.org/wiki/Mick_Taylor fix genres parse
-# todo https://en.wikipedia.org/wiki/Otis_Williams fix genres parse
-# todo https://en.wikipedia.org/wiki/Melvin_Franklin fix genres parse
+# todo https://en.wikipedia.org/wiki/Doug_Sandom no died date
+# todo https://en.wikipedia.org/wiki/Hilton_Valentine no died date
+# todo https://en.wikipedia.org/wiki/Jerry_Butler fix genres and occupations
+# todo https://en.wikipedia.org/wiki/John_Fogerty fix occupations and genres
+# todo https://en.wikipedia.org/wiki/Rosalind_Ashford no genres
+# todo https://en.wikipedia.org/wiki/Angus_MacLise fix years active
+# todo https://en.wikipedia.org/wiki/Walter_Powers_(musician) no died date
+# todo https://en.wikipedia.org/wiki/Robin_Gibb no died date
+# todo https://en.wikipedia.org/wiki/Christine_McVie no died date
+# todo https://en.wikipedia.org/wiki/Bob_Weston_(guitarist) no died date
+# todo https://en.wikipedia.org/wiki/David_Brown_(American_musician) no died date
+# todo https://en.wikipedia.org/wiki/Willie_Alexander fix years active
+# todo https://en.wikipedia.org/wiki/Steven_Tyler fix genres and occupations
+
+# TODO fix genres
+#  https://en.wikipedia.org/wiki/Eddie_Kendricks
+#  https://en.wikipedia.org/wiki/Melvin_Franklin
+#  https://en.wikipedia.org/wiki/Otis_Williams
+#  https://en.wikipedia.org/wiki/Mick_Taylor
+#  https://en.wikipedia.org/wiki/Charlie_Watts
+#  https://en.wikipedia.org/wiki/Ian_Stewart_(musician)
+#  https://en.wikipedia.org/wiki/Ronnie_Wood
+#  https://en.wikipedia.org/wiki/Mick_Jagger
+#  https://en.wikipedia.org/wiki/Mary_Wilson_(singer)
+#  https://en.wikipedia.org/wiki/Paul_McCartney
+#  https://en.wikipedia.org/wiki/Paul_Williams_(The_Temptations_singer)
+#  https://en.wikipedia.org/wiki/David_Ruffin
+#  https://en.wikipedia.org/wiki/Dennis_Edwards
+#  https://en.wikipedia.org/wiki/Paul_Simon
+#  https://en.wikipedia.org/wiki/Art_Garfunkel
+#  https://en.wikipedia.org/wiki/Keith_Moon
+#  https://en.wikipedia.org/wiki/Gram_Parsons
+#  https://en.wikipedia.org/wiki/Curtis_Mayfield
+#  https://en.wikipedia.org/wiki/Jack_Bruce
+#  https://en.wikipedia.org/wiki/Eric_Clapton
+#  https://en.wikipedia.org/wiki/Ray_Manzarek
+#  https://en.wikipedia.org/wiki/Phil_Lesh
+#  https://en.wikipedia.org/wiki/Bill_Kreutzmann
+#  https://en.wikipedia.org/wiki/Mickey_Hart
+#  https://en.wikipedia.org/wiki/Brent_Mydland
+#  https://en.wikipedia.org/wiki/John_Bonham
+#  https://en.wikipedia.org/wiki/Grace_Slick
+#  https://en.wikipedia.org/wiki/Richard_Wright_(musician)
+#  https://en.wikipedia.org/wiki/Syd_Barrett
+#  https://en.wikipedia.org/wiki/Barry_Gibb
+#  https://en.wikipedia.org/wiki/Marlon_Jackson
+#  https://en.wikipedia.org/wiki/Tito_Jackson
+#  https://en.wikipedia.org/wiki/Randy_Meisner
+#  https://en.wikipedia.org/wiki/Peter_Green_(musician)
+#  https://en.wikipedia.org/wiki/Mick_Fleetwood
+#  https://en.wikipedia.org/wiki/Stevie_Nicks
+#  https://en.wikipedia.org/wiki/John_Phillips_(musician)
+#  https://en.wikipedia.org/wiki/Cindy_Blackman_Santana
+#  https://en.wikipedia.org/wiki/Neal_Schon
+#  https://en.wikipedia.org/wiki/Michael_Shrieve
+#  https://en.wikipedia.org/wiki/Jos%C3%A9_Areas
+#  https://en.wikipedia.org/wiki/Tom_Hamilton_(musician)
+#  https://en.wikipedia.org/wiki/Joey_Kramer
+#  https://en.wikipedia.org/wiki/Joe_Perry_(musician)
+#  https://en.wikipedia.org/wiki/Brad_Whitford
+#  https://en.wikipedia.org/wiki/Freddie_Mercury
+#  https://en.wikipedia.org/wiki/John_Deacon
+
 
 def main():
     # hall_of_fame_links_miner()
