@@ -681,7 +681,7 @@ def hall_of_fame_links_miner():
 # todo https://en.wikipedia.org/wiki/Willie_Alexander fix years active
 # todo https://en.wikipedia.org/wiki/Steven_Tyler fix genres and occupations
 
-# TODO fix genres
+# TODO fix genres (also faced with automation policy again, maybe i need to just finish this scraping)
 #  https://en.wikipedia.org/wiki/Eddie_Kendricks
 #  https://en.wikipedia.org/wiki/Melvin_Franklin
 #  https://en.wikipedia.org/wiki/Otis_Williams
@@ -762,8 +762,8 @@ def main():
     # birth_date = get_birth_day(source_edit_soup, performer_url='https://en.wikipedia.org/wiki/Jim_Morrison')
     # print(birth_date)
 
-    # genres = get_genres("https://en.wikipedia.org/wiki/Dave_Mason")
-    # print(genres)
+    genres = get_genres("https://en.wikipedia.org/wiki/Eddie_Kendricks")
+    print(genres)
     # occups = get_occupations("https://en.wikipedia.org/wiki/John_Cale")
     # print(occups)
 
@@ -777,7 +777,7 @@ def main():
     # nickame = get_nickname(source_edit_soup, 'https://en.wikipedia.org/wiki/Johnny_Moore_(singer)')
     # print(nickame)
 
-    mine_bands_wiki_data(band_members_list)
+    # mine_bands_wiki_data(band_members_list)
 
 # note: some persons are okay
 if __name__ == '__main__':
