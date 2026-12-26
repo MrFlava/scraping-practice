@@ -1,5 +1,7 @@
 import re
+import time
 import json
+import random
 
 import  requests
 from pymongo.collection import  Collection
@@ -441,6 +443,8 @@ def get_genres(performer_url: str) -> List[str]:
         elif raw_genres == "[[Rock music|Rock]]|[[pop rock]]|[[progressive rock]]|[[soft rock]]<ref>{{cite web|url=http://music.uk.launch.yahoo.com/read/review/14244973 |title=Dave Mason Reviews on Yahoo! Music |publisher=Music.uk.launch.yahoo.com |access-date=2013-04-11 ":
             return ["Rock music", "Pop rock", "Soft rock", "Progressive rock"]
 
+        # elif raw_genres ==
+
         raw_genres = re.sub(r'\[\[([^\]|]+)(?:\|([^\]]+))?\]\]', lambda m: m.group(2) or m.group(1), raw_genres)
         genres = [
             re.sub(
@@ -454,7 +458,17 @@ def get_genres(performer_url: str) -> List[str]:
         raw_genres = flatlist_match.group(1)
         genres = [
             re.sub(
-                r'\s*\(.*?\)\s*', '', g.strip().replace('<br/>', '')
+                r'\s*\(.*?\)\s*', '', g.strip(
+
+                ).replace(
+                "class=nowraplinks", ""
+                ).replace(
+                '<br/>', ''
+                ).replace(
+                "[", ""
+                ).replace(
+                "]", ""
+                )
             ) for g in re.split(r'\n\*|\*|\n\||\|', raw_genres) if g.strip()]
         return list(set(genres))  # Remove duplicates
 
@@ -682,54 +696,12 @@ def hall_of_fame_links_miner():
 # todo https://en.wikipedia.org/wiki/Steven_Tyler fix genres and occupations
 
 # TODO fix genres (also faced with automation policy again, maybe i need to just finish this scraping)
-#  https://en.wikipedia.org/wiki/Eddie_Kendricks
-#  https://en.wikipedia.org/wiki/Melvin_Franklin
-#  https://en.wikipedia.org/wiki/Otis_Williams
-#  https://en.wikipedia.org/wiki/Mick_Taylor
-#  https://en.wikipedia.org/wiki/Charlie_Watts
-#  https://en.wikipedia.org/wiki/Ian_Stewart_(musician)
-#  https://en.wikipedia.org/wiki/Ronnie_Wood
-#  https://en.wikipedia.org/wiki/Mick_Jagger
-#  https://en.wikipedia.org/wiki/Mary_Wilson_(singer)
-#  https://en.wikipedia.org/wiki/Paul_McCartney
-#  https://en.wikipedia.org/wiki/Paul_Williams_(The_Temptations_singer)
-#  https://en.wikipedia.org/wiki/David_Ruffin
-#  https://en.wikipedia.org/wiki/Dennis_Edwards
-#  https://en.wikipedia.org/wiki/Paul_Simon
-#  https://en.wikipedia.org/wiki/Art_Garfunkel
-#  https://en.wikipedia.org/wiki/Keith_Moon
 #  https://en.wikipedia.org/wiki/Gram_Parsons
 #  https://en.wikipedia.org/wiki/Curtis_Mayfield
 #  https://en.wikipedia.org/wiki/Jack_Bruce
-#  https://en.wikipedia.org/wiki/Eric_Clapton
 #  https://en.wikipedia.org/wiki/Ray_Manzarek
-#  https://en.wikipedia.org/wiki/Phil_Lesh
-#  https://en.wikipedia.org/wiki/Bill_Kreutzmann
-#  https://en.wikipedia.org/wiki/Mickey_Hart
-#  https://en.wikipedia.org/wiki/Brent_Mydland
-#  https://en.wikipedia.org/wiki/John_Bonham
-#  https://en.wikipedia.org/wiki/Grace_Slick
-#  https://en.wikipedia.org/wiki/Richard_Wright_(musician)
 #  https://en.wikipedia.org/wiki/Syd_Barrett
 #  https://en.wikipedia.org/wiki/Barry_Gibb
-#  https://en.wikipedia.org/wiki/Marlon_Jackson
-#  https://en.wikipedia.org/wiki/Tito_Jackson
-#  https://en.wikipedia.org/wiki/Randy_Meisner
-#  https://en.wikipedia.org/wiki/Peter_Green_(musician)
-#  https://en.wikipedia.org/wiki/Mick_Fleetwood
-#  https://en.wikipedia.org/wiki/Stevie_Nicks
-#  https://en.wikipedia.org/wiki/John_Phillips_(musician)
-#  https://en.wikipedia.org/wiki/Cindy_Blackman_Santana
-#  https://en.wikipedia.org/wiki/Neal_Schon
-#  https://en.wikipedia.org/wiki/Michael_Shrieve
-#  https://en.wikipedia.org/wiki/Jos%C3%A9_Areas
-#  https://en.wikipedia.org/wiki/Tom_Hamilton_(musician)
-#  https://en.wikipedia.org/wiki/Joey_Kramer
-#  https://en.wikipedia.org/wiki/Joe_Perry_(musician)
-#  https://en.wikipedia.org/wiki/Brad_Whitford
-#  https://en.wikipedia.org/wiki/Freddie_Mercury
-#  https://en.wikipedia.org/wiki/John_Deacon
-
 
 def main():
     # hall_of_fame_links_miner()
@@ -762,7 +734,21 @@ def main():
     # birth_date = get_birth_day(source_edit_soup, performer_url='https://en.wikipedia.org/wiki/Jim_Morrison')
     # print(birth_date)
 
-    genres = get_genres("https://en.wikipedia.org/wiki/Eddie_Kendricks")
+    def fetch_page(url: str) -> BeautifulSoup:
+        session = requests.Session()
+        headers = {
+            'User-Agent': ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
+                           "(KHTML, like Gecko) Chrome/123.0.0.0 Safari/537.36"),
+            'Referer': 'https://www.google.com/',
+            'Accept-Language': 'en-US,en;q=0.9'
+        }
+        response = session.get(url, headers=headers)
+        time.sleep(random.uniform(1, 3))  # Add random delay
+        return BeautifulSoup(response.text, 'html.parser')
+
+    # page = fetch_page('https://en.wikipedia.org/wiki/John_Deacon')
+    # print(page)
+    genres = get_genres("https://en.wikipedia.org/wiki/John_Deacon")
     print(genres)
     # occups = get_occupations("https://en.wikipedia.org/wiki/John_Cale")
     # print(occups)
