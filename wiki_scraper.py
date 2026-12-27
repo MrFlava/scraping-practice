@@ -443,7 +443,14 @@ def get_genres(performer_url: str) -> List[str]:
         elif raw_genres == "[[Rock music|Rock]]|[[pop rock]]|[[progressive rock]]|[[soft rock]]<ref>{{cite web|url=http://music.uk.launch.yahoo.com/read/review/14244973 |title=Dave Mason Reviews on Yahoo! Music |publisher=Music.uk.launch.yahoo.com |access-date=2013-04-11 ":
             return ["Rock music", "Pop rock", "Soft rock", "Progressive rock"]
 
-        # elif raw_genres ==
+        elif raw_genres == "[[Country rock]]|[[progressive country]]<ref>{{cite web |url=https://www.oklahoman.com/story/news/1982/02/26/poco-burrito-brothers-now-exist-in-name-only/62892791007/|title=Poco, Burrito Brothers Now Exist in Name Only |last=Triplett |first= Gene |date=February 26, 1982 |publisher=The Oklahoman |access-date=2023-07-22":
+            return ["Progressive country", "Country rock"]
+
+        elif raw_genres == "[[Psychedelic rock]]<ref>{{cite news |first=Brendan |last=Hornbostel |date=May 24, 2013 |title=UCLA Alumnus and the Doors Keyboard Legend Dies at 74 |url=https://dailybruin.com/2013/05/24/ucla-alumnus-and-the-doors-keyboard-legend-dies-at-74 |newspaper=[[Daily Bruin]] |access-date=May 16, 2021":
+            return ["Psychedelic rock"]
+
+        elif raw_genres == "[[Rock music|Rock]]<ref>V. Bogdanov, C. Woodstra and S. T. Erlewine, ''All Music Guide to Rock: the Definitive Guide to Rock, Pop, and Soul'' (Milwaukee, WI: Backbeat Books, 3rd edn., 2002), {{ISBN|0-87930-653-X":
+            return ["Rock music"]
 
         raw_genres = re.sub(r'\[\[([^\]|]+)(?:\|([^\]]+))?\]\]', lambda m: m.group(2) or m.group(1), raw_genres)
         genres = [
@@ -696,12 +703,9 @@ def hall_of_fame_links_miner():
 # todo https://en.wikipedia.org/wiki/Steven_Tyler fix genres and occupations
 
 # TODO fix genres (also faced with automation policy again, maybe i need to just finish this scraping)
-#  https://en.wikipedia.org/wiki/Gram_Parsons
 #  https://en.wikipedia.org/wiki/Curtis_Mayfield
 #  https://en.wikipedia.org/wiki/Jack_Bruce
-#  https://en.wikipedia.org/wiki/Ray_Manzarek
 #  https://en.wikipedia.org/wiki/Syd_Barrett
-#  https://en.wikipedia.org/wiki/Barry_Gibb
 
 def main():
     # hall_of_fame_links_miner()
@@ -748,7 +752,7 @@ def main():
 
     # page = fetch_page('https://en.wikipedia.org/wiki/John_Deacon')
     # print(page)
-    genres = get_genres("https://en.wikipedia.org/wiki/John_Deacon")
+    genres = get_genres("https://en.wikipedia.org/wiki/Barry_Gibb")
     print(genres)
     # occups = get_occupations("https://en.wikipedia.org/wiki/John_Cale")
     # print(occups)
