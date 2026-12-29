@@ -702,7 +702,7 @@ def hall_of_fame_links_miner():
 # todo https://en.wikipedia.org/wiki/Willie_Alexander fix years active
 # todo https://en.wikipedia.org/wiki/Steven_Tyler fix genres and occupations
 
-# TODO fix genres (also faced with automation policy again, maybe i need to just finish this scraping)
+# TODO fix genres (still got problem with policies, need to wait)
 #  https://en.wikipedia.org/wiki/Curtis_Mayfield
 #  https://en.wikipedia.org/wiki/Jack_Bruce
 #  https://en.wikipedia.org/wiki/Syd_Barrett
