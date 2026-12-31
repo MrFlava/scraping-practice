@@ -702,7 +702,7 @@ def hall_of_fame_links_miner():
 # todo https://en.wikipedia.org/wiki/Willie_Alexander fix years active
 # todo https://en.wikipedia.org/wiki/Steven_Tyler fix genres and occupations
 
-# TODO fix genres (still got problem with policies, need to wait)
+# TODO fix genres (still got problem with policies)
 #  https://en.wikipedia.org/wiki/Curtis_Mayfield
 #  https://en.wikipedia.org/wiki/Jack_Bruce
 #  https://en.wikipedia.org/wiki/Syd_Barrett
@@ -752,7 +752,7 @@ def main():
 
     # page = fetch_page('https://en.wikipedia.org/wiki/John_Deacon')
     # print(page)
-    genres = get_genres("https://en.wikipedia.org/wiki/Barry_Gibb")
+    genres = get_genres("https://en.wikipedia.org/wiki/Jack_Bruce")
     print(genres)
     # occups = get_occupations("https://en.wikipedia.org/wiki/John_Cale")
     # print(occups)
@@ -771,4 +771,5 @@ def main():
 
 # note: some persons are okay
 if __name__ == '__main__':
+    # Currently this project will be low priority, the problem is in robots policies
     main()
