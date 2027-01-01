@@ -59,7 +59,11 @@ REPLACE_OCCUPATION_ELEMENTS_LIST = [
     'Performerandsinger',
     'spouse=KirstenLindholm',
     '[[Artists and repertoire',
-    'A&R representative]]'
+    'A&R representative]]',
+    'title=JohnLennon!',
+    'armyreservist',
+    'nowrap',
+    'televisionpersonality'
 ]
 
 OCCUPATION_REPLACEMENTS = {
@@ -84,6 +88,8 @@ OCCUPATION_REPLACEMENTS = {
     'musician;songwriter': 'Musician-songwriter',
     'performerandsinger': 'Performer-singer',
     'A&R representative]]': 'A&R representative',
+    'armyreservist': 'army-reservist',
+    'televisionpersonality': 'television personality',
     'hlist': REPLACE_DEFAULT,
     'flatlist': REPLACE_DEFAULT,
     'occupation=': REPLACE_DEFAULT,
